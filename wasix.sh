@@ -12,11 +12,11 @@ if [[ -z "${WASIX_SYSROOT}" ]]; then
     exit 1
 fi
 
-export RANLIB="$WASI_SDK_PATH/bin/ranlib"
-export AR="$WASI_SDK_PATH/bin/ar"
-export NM="$WASI_SDK_PATH/bin/nm"
-export CC="$WASI_SDK_PATH/bin/clang"
-export CXX="$WASI_SDK_PATH/bin/clang"
+export CC="wasixcc"
+export CXX="wasix++"
+export AR="wasixar"
+export RANLIB="wasixranlib"
+export NM="wasixnm"
 export CFLAGS="\
 --sysroot=$WASIX_SYSROOT \
 --target=wasm32-wasi \
@@ -36,6 +36,7 @@ export CFLAGS="\
 -DOPENSSL_THREADS \
 -O3 \
 -g \
+-fwasm-exceptions \
 -flto"
 
 ./configure --enable-static --disable-shared --host=wasm32-wasi --without-tests --without-cxx-binding
